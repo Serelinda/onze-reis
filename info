@@ -1,15 +1,21 @@
-/*
+Zo pas je tripdata.json aan (op github.com: bestand openen → potloodje → Commit changes)
 
+statusMode:
+  "AUTO"     → automatisch volgens het uur (standaard)
+  "BELLEN"   → "Ja, jullie mogen mama gerust bellen"
+  "ONDERWEG" → "Misschien, mama is onderweg"
+  "SLAPEN"   → "Nee, mama slaapt nu"
+  "CUSTOM"   → toont de tekst uit customStatus
+
+location: waar je vandaag bent, bv. "🎅 Kerstmarkt in Keulen"
+          (leeg laten = "Mama is op kerstmarktenreis in Duitsland")
+
+message: het bericht van vandaag
+
+Voorbeeld:
 {
-  "statusMode": "AUTO",
-  "customStatus": "",
-  "message": "🌎 Op 02/09 vertrekken we op avontuur!"
+  "statusMode": "CUSTOM",
+  "customStatus": "🚆 Ik zit vandaag lang op de trein.",
+  "location": "🎄 Neurenberg",
+  "message": "Vandaag heb ik de grootste kerstmarkt gezien! Ik mis jullie ❤️"
 }
-
-
-{
-"statusMode": "CUSTOM",
-"customStatus": "🚗 We zitten vandaag veel in de auto.",
-"message": "Vanavond slapen we in Death Valley."
-}
-*/
