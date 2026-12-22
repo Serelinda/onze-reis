@@ -450,14 +450,15 @@ function restartTimer(){
     }
 }
 
-// Op Android de chatknop rechtstreeks in de Google Chat-app openen.
-// Een gewone chat.google.com-link toont op gsm anders een "download de app"-pagina.
+// Op Android de Google Chat-app zelf openen.
+// Een chat.google.com-link opent op gsm anders de webversie (met inloggen)
+// of een "download de app"-pagina, ook als de app geïnstalleerd is.
 if(/Android/i.test(navigator.userAgent)){
     const chatBtn = document.getElementById("familyChatBtn");
-    const webUrl = chatBtn.href;
-    chatBtn.href = "intent://" + webUrl.replace(/^https?:\/\//, "") +
-        "#Intent;scheme=https;package=com.google.android.apps.dynamite;" +
-        "S.browser_fallback_url=" + encodeURIComponent(webUrl) + ";end";
+    chatBtn.href = "intent:#Intent;" +
+        "action=android.intent.action.MAIN;" +
+        "category=android.intent.category.LAUNCHER;" +
+        "package=com.google.android.apps.dynamite;end";
     chatBtn.removeAttribute("target");
 }
 
