@@ -450,11 +450,6 @@ function restartTimer(){
     }
 }
 
-// Op gsm de chatknop verbergen (zoals in de vorige versie)
-if(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)){
-    document.getElementById("familyChatBtn").style.display = "none";
-}
-
 // ===== Starten =====
 loadTripData();
 loadPhotos();
