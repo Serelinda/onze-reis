@@ -371,7 +371,7 @@ function updateClock(){
 // Toont alle foto's en filmpjes uit de map "fotos", de nieuwste eerst.
 // De volgorde komt uit de datum en het uur in de bestandsnaam
 // (bv. "WhatsApp Image 2026-12-29 at 17.44.11.jpeg" of "IMG_20261228_154500.jpg").
-// Een filmpje speelt (zonder geluid) helemaal af; daarna gaat de diavoorstelling verder.
+// Een filmpje speelt altijd zonder geluid helemaal af; daarna gaat de diavoorstelling verder.
 
 const FOTO = /\.(jpe?g|png|gif|webp)$/i;
 const FILM = /\.(mp4|webm|mov|m4v)$/i;
@@ -430,7 +430,17 @@ function buildSlideshow(media){
             el.muted = true;
             el.playsInline = true;
             el.setAttribute("playsinline", "");
-            el.controls = true;
+            el.controls = false;
+            el.defaultMuted = true;
+            el.volume = 0;
+            el.disablePictureInPicture = true;
+            el.setAttribute("muted", "");
+            el.setAttribute("disablepictureinpicture", "");
+            el.setAttribute("controlslist", "nodownload nofullscreen noremoteplayback");
+            // Geluid altijd uit, ook als iemand het toch probeert aan te zetten
+            el.addEventListener("volumechange", () => {
+                if(!el.muted || el.volume !== 0){ el.muted = true; el.volume = 0; }
+            });
             el.preload = i < 2 ? "auto" : "metadata";
             el.addEventListener("ended", () => {
                 if(slides[current] === el){ showSlide(current + 1); }
